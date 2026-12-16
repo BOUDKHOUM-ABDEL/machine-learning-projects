@@ -1,0 +1,4 @@
+model,default_MAE,default_fold_std,tuned_MAE,tuned_fold_std,gain_GBP,gain_pct,gain_in_default_fold_std,folds_improved,paired_diff_std,verdict
+Extra Trees,1111.686,19.003,1107.943,17.864,3.743,0.337,0.197,5,1.386,within fold noise: do not over-interpret
+Random Forest,1128.701,16.322,1121.41,17.288,7.291,0.646,0.447,5,3.713,within fold noise: do not over-interpret
+HistGradientBoosting,1166.251,15.829,1101.707,22.386,64.544,5.534,4.078,5,9.695,gain larger than the fold std

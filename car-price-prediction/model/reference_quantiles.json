@@ -1,0 +1,10 @@
+{
+  "description": "Quantiles of (actual / predicted) - 1 for the out-of-fold predictions of the final model (HistGradientBoosting, tuned). Copied from section 11.4 of the executed notebook.",
+  "q05": -0.128,
+  "q10": -0.0976,
+  "q25": -0.051,
+  "q50": -0.0011,
+  "q75": 0.052,
+  "q90": 0.1108,
+  "q95": 0.1532
+}

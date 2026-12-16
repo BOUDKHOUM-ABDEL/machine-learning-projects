@@ -1,0 +1,4 @@
+model,MAE_mean,MAE_std,RMSE_mean,RMSE_std,R2_mean,R2_std,MedAPE_pct_mean,MedAPE_pct_std,fit_s_mean,fit_s_std
+HistGradientBoosting (tuned),1101.707,22.386,1899.048,147.321,0.963,0.005,5.154,0.091,30.713,4.447
+Extra Trees (tuned),1107.943,17.864,1946.128,179.808,0.961,0.007,5.145,0.046,67.541,1.433
+Random Forest (tuned),1121.41,17.288,1949.787,159.807,0.961,0.006,5.214,0.033,61.454,0.563

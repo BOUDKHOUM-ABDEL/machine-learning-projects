@@ -1,0 +1,13 @@
+model,metric,test_value,ci_low,ci_high
+Dummy (median),MAE,6809.859,6711.101,6917.866
+Dummy (median),MedAPE_pct,35.259,34.355,35.686
+Dummy (median),R2,-0.054,-0.06,-0.048
+Dummy (median),RMSE,10089.208,9829.461,10380.949
+HistGradientBoosting (tuned),MAE,1076.14,1057.546,1096.824
+HistGradientBoosting (tuned),MedAPE_pct,5.13,5.053,5.225
+HistGradientBoosting (tuned),R2,0.969,0.966,0.972
+HistGradientBoosting (tuned),RMSE,1729.205,1656.507,1815.688
+Linear Regression (log target),MAE,1655.465,1623.204,1689.809
+Linear Regression (log target),MedAPE_pct,7.823,7.713,7.956
+Linear Regression (log target),R2,0.911,0.898,0.923
+Linear Regression (log target),RMSE,2938.664,2683.269,3205.909

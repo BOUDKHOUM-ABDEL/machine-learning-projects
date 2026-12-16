@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Notebook working files
+pipeline_cache/
+outputs/
+uk_used_cars_merged.csv
+
+# Raw data (download it yourself, see data/README.md)
+data/*.csv
+*.csv.zip
+
+# Streamlit secrets and local settings
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
