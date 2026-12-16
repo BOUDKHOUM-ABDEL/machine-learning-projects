@@ -1,0 +1,181 @@
+{
+  "dataset": {
+    "file": "water_potability.csv",
+    "rows": 3276,
+    "features": [
+      "ph",
+      "Hardness",
+      "Solids",
+      "Chloramines",
+      "Sulfate",
+      "Conductivity",
+      "Organic_carbon",
+      "Trihalomethanes",
+      "Turbidity"
+    ],
+    "potable_share": 0.3901098901098901
+  },
+  "split": {
+    "test_size": 0.2,
+    "train_rows": 2620,
+    "test_rows": 656,
+    "stratified": true,
+    "random_state": 42
+  },
+  "cross_validation": {
+    "n_folds": 5,
+    "shuffle": true
+  },
+  "preprocessing": {
+    "imputation": "median (inside pipeline)",
+    "scaling": "StandardScaler for LR, KNN, SVM"
+  },
+  "models_compared": [
+    "Dummy (most frequent)",
+    "Logistic Regression (baseline)",
+    "Logistic Regression (balanced)",
+    "Decision Tree",
+    "Random Forest",
+    "Extra Trees",
+    "KNN",
+    "SVM (RBF)",
+    "Gradient Boosting",
+    "HistGradientBoosting"
+  ],
+  "tuning": {
+    "metric": "roc_auc",
+    "random_search_iterations": 25,
+    "candidates": [
+      "SVM (RBF)",
+      "Extra Trees",
+      "Random Forest"
+    ],
+    "best_params": {
+      "SVM (RBF)": {
+        "model__C": 1.403633966320539,
+        "model__class_weight": "balanced",
+        "model__gamma": 0.13311216080736885
+      },
+      "Extra Trees": {
+        "model__class_weight": "balanced",
+        "model__max_depth": null,
+        "model__max_features": "log2",
+        "model__min_samples_leaf": 2,
+        "model__n_estimators": 580
+      },
+      "Random Forest": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 15,
+        "model__max_features": "sqrt",
+        "model__min_samples_leaf": 1,
+        "model__n_estimators": 641
+      }
+    }
+  },
+  "threshold": {
+    "objective": "f1",
+    "per_model": {
+      "SVM (RBF)": 0.31999999999999995,
+      "Extra Trees": 0.41999999999999993,
+      "Random Forest": 0.35999999999999993
+    }
+  },
+  "selection": {
+    "SVM (RBF)": {
+      "oof_roc_auc": 0.7059,
+      "oof_pr_auc": 0.6099,
+      "f1_at_threshold": 0.6094,
+      "balanced_acc_at_threshold": 0.6371,
+      "cv_roc_auc_std": 0.0195,
+      "fit_time_s": 0.36,
+      "avg_rank": 1.5
+    },
+    "Extra Trees": {
+      "oof_roc_auc": 0.7022,
+      "oof_pr_auc": 0.623,
+      "f1_at_threshold": 0.5948,
+      "balanced_acc_at_threshold": 0.6398,
+      "cv_roc_auc_std": 0.018,
+      "fit_time_s": 4.1846,
+      "avg_rank": 1.75
+    },
+    "Random Forest": {
+      "oof_roc_auc": 0.6957,
+      "oof_pr_auc": 0.6059,
+      "f1_at_threshold": 0.5968,
+      "balanced_acc_at_threshold": 0.6135,
+      "cv_roc_auc_std": 0.0108,
+      "fit_time_s": 10.0543,
+      "avg_rank": 2.75
+    }
+  },
+  "final_model": "SVM (RBF)",
+  "final_threshold": 0.31999999999999995,
+  "test_metrics": {
+    "model": "SVM (RBF)",
+    "threshold": 0.31999999999999995,
+    "test_size": 656,
+    "accuracy": 0.5579268292682927,
+    "balanced_accuracy": 0.581953125,
+    "precision": 0.45618556701030927,
+    "recall": 0.69140625,
+    "f1": 0.5496894409937888,
+    "roc_auc": 0.64630859375,
+    "roc_auc_ci95": [
+      0.604282584752382,
+      0.6863760913979523
+    ],
+    "pr_auc": 0.5641399365661915,
+    "pr_auc_ci95": [
+      0.505708414819962,
+      0.6254448880384903
+    ],
+    "majority_baseline_accuracy": 0.6097560975609756
+  },
+  "timings_s": {
+    "SVM (RBF)": {
+      "cv_time_s": 0.65,
+      "fit_time_s": 0.434
+    },
+    "Extra Trees": {
+      "cv_time_s": 2.391,
+      "fit_time_s": 2.11
+    },
+    "Random Forest": {
+      "cv_time_s": 4.177,
+      "fit_time_s": 4.473
+    },
+    "HistGradientBoosting": {
+      "cv_time_s": 0.552,
+      "fit_time_s": 2.236
+    },
+    "KNN": {
+      "cv_time_s": 0.186,
+      "fit_time_s": 0.018
+    },
+    "Gradient Boosting": {
+      "cv_time_s": 0.849,
+      "fit_time_s": 0.808
+    },
+    "Decision Tree": {
+      "cv_time_s": 3.047,
+      "fit_time_s": 0.042
+    },
+    "Dummy (most frequent)": {
+      "cv_time_s": 5.294,
+      "fit_time_s": 0.044
+    },
+    "Logistic Regression (baseline)": {
+      "cv_time_s": 3.995,
+      "fit_time_s": 0.037
+    },
+    "Logistic Regression (balanced)": {
+      "cv_time_s": 3.656,
+      "fit_time_s": 0.027
+    }
+  },
+  "versions": {
+    "python": "3.13.7",
+    "scikit_learn": "1.8.0"
+  }
+}

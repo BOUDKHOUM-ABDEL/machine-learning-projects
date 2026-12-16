@@ -1,0 +1,54 @@
+{
+  "model_name": "SVM (RBF)",
+  "best_params": {
+    "model__C": 1.403633966320539,
+    "model__class_weight": "balanced",
+    "model__gamma": 0.13311216080736885
+  },
+  "threshold": 0.31999999999999995,
+  "threshold_objective": "f1",
+  "features": [
+    "ph",
+    "Hardness",
+    "Solids",
+    "Chloramines",
+    "Sulfate",
+    "Conductivity",
+    "Organic_carbon",
+    "Trihalomethanes",
+    "Turbidity"
+  ],
+  "target": "Potability",
+  "class_labels": {
+    "0": "Not potable",
+    "1": "Potable"
+  },
+  "train_size": 2620,
+  "test_size": 656,
+  "random_state": 42,
+  "test_metrics": {
+    "model": "SVM (RBF)",
+    "threshold": 0.31999999999999995,
+    "test_size": 656,
+    "accuracy": 0.5579268292682927,
+    "balanced_accuracy": 0.581953125,
+    "precision": 0.45618556701030927,
+    "recall": 0.69140625,
+    "f1": 0.5496894409937888,
+    "roc_auc": 0.64630859375,
+    "roc_auc_ci95": [
+      0.604282584752382,
+      0.6863760913979523
+    ],
+    "pr_auc": 0.5641399365661915,
+    "pr_auc_ci95": [
+      0.505708414819962,
+      0.6254448880384903
+    ],
+    "majority_baseline_accuracy": 0.6097560975609756
+  },
+  "sklearn_version": "1.8.0",
+  "python_version": "3.13.7",
+  "created_utc": "2026-12-15T23:55:39+00:00",
+  "warning": "Research prototype. Not a substitute for laboratory analysis."
+}
