@@ -1,0 +1,19 @@
+# Versions used to train and export the model (scikit-learn must match the one that saved the .joblib file)
+numpy>=2.3,<3
+pandas>=2.3,<3
+scikit-learn>=1.8,<1.9
+scipy>=1.14
+joblib>=1.4
+threadpoolctl>=3.5
+
+# Application
+streamlit>=1.40
+
+# Notebook
+jupyter>=1.1
+matplotlib>=3.9
+seaborn>=0.13
+ipywidgets>=8.1
+
+# Optional (notebook section 14.4): SHAP summary plot
+# shap>=0.46
