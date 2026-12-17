@@ -1,0 +1,251 @@
+{
+  "project": "AgriYield Predictor",
+  "created": "2026-12-17",
+  "target": "yield_kg_per_hectare",
+  "target_unit": "kg per hectare",
+  "final_model": "Dummy (mean)",
+  "comparison_model": "HistGradientBoosting (tuned)",
+  "features": [
+    "soil_moisture_%",
+    "soil_pH",
+    "temperature_C",
+    "rainfall_mm",
+    "humidity_%",
+    "sunlight_hours",
+    "pesticide_usage_ml",
+    "total_days",
+    "latitude",
+    "longitude",
+    "NDVI_index",
+    "sowing_doy",
+    "region",
+    "crop_type",
+    "irrigation_type",
+    "fertilizer_type",
+    "crop_disease_status"
+  ],
+  "numeric_features": [
+    "soil_moisture_%",
+    "soil_pH",
+    "temperature_C",
+    "rainfall_mm",
+    "humidity_%",
+    "sunlight_hours",
+    "pesticide_usage_ml",
+    "total_days",
+    "latitude",
+    "longitude",
+    "NDVI_index",
+    "sowing_doy"
+  ],
+  "categorical_features": [
+    "region",
+    "crop_type",
+    "irrigation_type",
+    "fertilizer_type",
+    "crop_disease_status"
+  ],
+  "numeric_ranges": {
+    "soil_moisture_%": {
+      "min": 10.16,
+      "max": 44.91,
+      "mean": 26.710500000000003,
+      "median": 25.765
+    },
+    "soil_pH": {
+      "min": 5.51,
+      "max": 7.49,
+      "mean": 6.520875,
+      "median": 6.52
+    },
+    "temperature_C": {
+      "min": 15.0,
+      "max": 34.84,
+      "mean": 24.654375,
+      "median": 24.75
+    },
+    "rainfall_mm": {
+      "min": 50.17,
+      "max": 298.96,
+      "mean": 180.88035,
+      "median": 190.21499999999997
+    },
+    "humidity_%": {
+      "min": 40.23,
+      "max": 90.0,
+      "mean": 65.160875,
+      "median": 65.235
+    },
+    "sunlight_hours": {
+      "min": 4.01,
+      "max": 10.0,
+      "mean": 7.045049999999999,
+      "median": 7.03
+    },
+    "pesticide_usage_ml": {
+      "min": 5.07,
+      "max": 49.94,
+      "mean": 26.6388,
+      "median": 26.134999999999998
+    },
+    "total_days": {
+      "min": 90.0,
+      "max": 150.0,
+      "mean": 120.6825,
+      "median": 120.5
+    },
+    "latitude": {
+      "min": 10.066893,
+      "max": 34.981531,
+      "mean": 22.61976713,
+      "median": 22.531919000000002
+    },
+    "longitude": {
+      "min": 70.020021,
+      "max": 89.991901,
+      "mean": 80.51439552000001,
+      "median": 80.70934650000001
+    },
+    "NDVI_index": {
+      "min": 0.3,
+      "max": 0.9,
+      "mean": 0.603125,
+      "median": 0.61
+    },
+    "sowing_doy": {
+      "min": 1.0,
+      "max": 88.0,
+      "mean": 46.9325,
+      "median": 48.0
+    }
+  },
+  "categorical_levels": {
+    "region": [
+      "Central USA",
+      "East Africa",
+      "North India",
+      "South India",
+      "South USA"
+    ],
+    "crop_type": [
+      "Cotton",
+      "Maize",
+      "Rice",
+      "Soybean",
+      "Wheat"
+    ],
+    "irrigation_type": [
+      "Drip",
+      "Manual",
+      "None",
+      "Sprinkler"
+    ],
+    "fertilizer_type": [
+      "Inorganic",
+      "Mixed",
+      "Organic"
+    ],
+    "crop_disease_status": [
+      "Mild",
+      "Moderate",
+      "None",
+      "Severe"
+    ]
+  },
+  "derived_features": {
+    "sowing_doy": "day of year of the sowing date"
+  },
+  "train_target": {
+    "mean": 4032.6679249999997,
+    "std": 1175.805568899076,
+    "min": 2023.56,
+    "max": 5980.83
+  },
+  "prediction_interval": {
+    "level": 0.9,
+    "offsets": {
+      "final": [
+        -1829.583402083333,
+        1793.8317390624995
+      ],
+      "comparison": [
+        -1820.5449666487045,
+        1756.837354637977
+      ]
+    }
+  },
+  "cv": {
+    "final": {
+      "cv_rmse_mean": 1174.3241197583623,
+      "cv_rmse_std": 12.585501914447,
+      "cv_mae_mean": 1028.7543341145833,
+      "cv_r2_mean": -0.00026506201425632685
+    },
+    "comparison": {
+      "cv_rmse_mean": 1176.315132529546,
+      "cv_rmse_std": 13.611658050733983,
+      "cv_mae_mean": 1030.4801970689282,
+      "cv_r2_mean": -0.0036627288972515587
+    }
+  },
+  "test": {
+    "final": {
+      "model": "Dummy (mean)",
+      "metrics": {
+        "mae": 1023.1378,
+        "rmse": 1168.9407496687995,
+        "r2": -1.2274544245460817e-06,
+        "median_ae": 1059.84,
+        "max_error": 1965.6220750000002
+      },
+      "ci95": {
+        "mae": [
+          915.0582938000001,
+          1134.4666086874997
+        ],
+        "rmse": [
+          1072.5207391595136,
+          1266.90837743601
+        ],
+        "r2": [
+          -0.0516237612772649,
+          -8.106752164693812e-06
+        ]
+      },
+      "interval_coverage": 0.89
+    },
+    "comparison": {
+      "model": "HistGradientBoosting (tuned)",
+      "metrics": {
+        "mae": 1022.6555900154251,
+        "rmse": 1167.726947555008,
+        "r2": 0.0020744524475201365,
+        "median_ae": 1052.4555843834464,
+        "max_error": 1985.4671577027989
+      },
+      "ci95": {
+        "mae": [
+          916.3585991705461,
+          1134.3379579374914
+        ],
+        "rmse": [
+          1071.2085277810963,
+          1267.0321874330334
+        ],
+        "r2": [
+          -0.05142806616073494,
+          0.007447522369127423
+        ]
+      },
+      "interval_coverage": 0.89
+    }
+  },
+  "random_state": 42,
+  "versions": {
+    "python": "3.13.7",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3"
+  },
+  "scientific_warning": "SCIENTIFIC WARNING: this model was trained on a small dataset (500 farms) in which no variable showed a demonstrable relationship with crop yield, and no tested model beat the simple average yield in cross-validation. The output is an educational demonstration, NOT an agronomic forecast. Do not use it to take decisions on planting, investment, insurance, credit or farm management."
+}

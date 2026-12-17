@@ -1,0 +1,68 @@
+{
+  "final_model": "Dummy (mean)",
+  "comparison_model": "HistGradientBoosting (tuned)",
+  "n_test": 100,
+  "bootstrap_resamples": 2000,
+  "results": {
+    "final": {
+      "model": "Dummy (mean)",
+      "metrics": {
+        "mae": {
+          "value": 1023.1378,
+          "ci95": [
+            915.0582938000001,
+            1134.4666086874997
+          ]
+        },
+        "rmse": {
+          "value": 1168.9407496687995,
+          "ci95": [
+            1072.5207391595136,
+            1266.90837743601
+          ]
+        },
+        "r2": {
+          "value": -1.2274544245460817e-06,
+          "ci95": [
+            -0.0516237612772649,
+            -8.106752164693812e-06
+          ]
+        }
+      }
+    },
+    "comparison": {
+      "model": "HistGradientBoosting (tuned)",
+      "metrics": {
+        "mae": {
+          "value": 1022.6555900154251,
+          "ci95": [
+            916.3585991705461,
+            1134.3379579374914
+          ]
+        },
+        "rmse": {
+          "value": 1167.726947555008,
+          "ci95": [
+            1071.2085277810963,
+            1267.0321874330334
+          ]
+        },
+        "r2": {
+          "value": 0.0020744524475201365,
+          "ci95": [
+            -0.05142806616073494,
+            0.007447522369127423
+          ]
+        }
+      }
+    }
+  },
+  "rmse_difference_comparison_minus_final": {
+    "rmse_comparison_minus_final": -1.2244525502707266,
+    "ci95": [
+      -5.862943106524677,
+      3.5026028516257983
+    ],
+    "share_of_bootstrap_where_comparison_better": 0.6965
+  }
+}

@@ -24,7 +24,7 @@ import pandas as pd
 import streamlit as st
 
 BASE_DIR = Path(__file__).resolve().parent
-MODEL_DIR = BASE_DIR / "models"
+MODEL_DIR = BASE_DIR / "outputs"
 OUTPUT_DIR = BASE_DIR / "outputs"
 MAX_BATCH_ROWS = 20_000
 ROLE_LABEL = {"final": "Final model", "comparison": "Comparison model"}
