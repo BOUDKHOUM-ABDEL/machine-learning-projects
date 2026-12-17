@@ -1,0 +1,117 @@
+{
+  "dataset": {
+    "file": "student_career_success_dataset.csv",
+    "rows": 50000,
+    "columns": 29,
+    "target": "Placement_Status",
+    "placed_rate": 0.7808,
+    "dropped_identifier": [
+      "Student_ID"
+    ],
+    "dropped_leakage": [
+      "Company_Tier",
+      "Career_Field",
+      "Placement_Mode",
+      "Starting_Salary_USD"
+    ],
+    "dropped_redundant": [
+      "Employability_Score"
+    ],
+    "sensitive_columns": [
+      "Gender",
+      "Age"
+    ],
+    "sensitive_columns_included": false,
+    "features_used": [
+      "University_Year",
+      "Major",
+      "Attendance_Percentage",
+      "Study_Hours_Per_Week",
+      "CGPA",
+      "Academic_Performance",
+      "Programming_Skill",
+      "Projects_Completed",
+      "Certifications",
+      "Hackathons",
+      "GitHub_Profile",
+      "Internships",
+      "Leadership_Experience",
+      "LinkedIn_Profile",
+      "Resume_Score",
+      "Communication_Skills",
+      "Teamwork",
+      "Problem_Solving",
+      "English_Proficiency",
+      "Interview_Score"
+    ]
+  },
+  "protocol": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "primary_metric": "roc_auc",
+    "n_bootstrap": 1000
+  },
+  "model_selection": {
+    "models_compared": [
+      "Decision Tree",
+      "Dummy (majority)",
+      "Extra Trees",
+      "Gradient Boosting",
+      "HistGradientBoosting",
+      "KNN",
+      "Logistic Regression",
+      "Random Forest",
+      "SVM (RBF)"
+    ],
+    "best_untuned_model": "Logistic Regression",
+    "tied_with_best": [
+      "Logistic Regression",
+      "Gradient Boosting",
+      "Extra Trees",
+      "HistGradientBoosting"
+    ],
+    "tuned_families": [
+      "Logistic Regression",
+      "Gradient Boosting",
+      "Extra Trees"
+    ],
+    "tuned_parameters": {
+      "Logistic Regression": {
+        "model__C": 0.0039034449282898996
+      },
+      "Gradient Boosting": {
+        "model__learning_rate": 0.11265466963346032,
+        "model__max_depth": 2,
+        "model__min_samples_leaf": 10,
+        "model__subsample": 0.6
+      },
+      "Extra Trees": {
+        "model__max_depth": null,
+        "model__max_features": 0.3,
+        "model__min_samples_leaf": 80
+      }
+    },
+    "equivalent_after_tuning": [
+      "Logistic Regression",
+      "Extra Trees",
+      "Gradient Boosting"
+    ],
+    "final_model": "Logistic Regression"
+  },
+  "timings_s": {
+    "cross_validation_wall": 160.07587660002173,
+    "tuning": {
+      "Logistic Regression": 10.11223479997716,
+      "Gradient Boosting": 208.9781878000067,
+      "Extra Trees": 180.8276871999842
+    }
+  },
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  }
+}

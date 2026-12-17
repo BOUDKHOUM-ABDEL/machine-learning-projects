@@ -1,0 +1,245 @@
+{
+  "application": "PlaceWise Predictor",
+  "created_utc": "2026-12-17T22:35:17+00:00",
+  "target": "Placement_Status",
+  "positive_label": "Placed",
+  "negative_label": "Not Placed",
+  "model": "Logistic Regression",
+  "model_class": "LogisticRegression",
+  "tuned_parameters": {
+    "model__C": 0.0039034449282898996
+  },
+  "threshold": 0.7294427486457312,
+  "threshold_strategy": "max_balanced_accuracy",
+  "features_used": [
+    "University_Year",
+    "Major",
+    "Attendance_Percentage",
+    "Study_Hours_Per_Week",
+    "CGPA",
+    "Academic_Performance",
+    "Programming_Skill",
+    "Projects_Completed",
+    "Certifications",
+    "Hackathons",
+    "GitHub_Profile",
+    "Internships",
+    "Leadership_Experience",
+    "LinkedIn_Profile",
+    "Resume_Score",
+    "Communication_Skills",
+    "Teamwork",
+    "Problem_Solving",
+    "English_Proficiency",
+    "Interview_Score"
+  ],
+  "sensitive_columns_included": false,
+  "schema": {
+    "numeric": {
+      "Attendance_Percentage": {
+        "min": 50.0,
+        "max": 100.0,
+        "p01": 58.0,
+        "p99": 100.0,
+        "median": 82.0,
+        "integer": true
+      },
+      "Study_Hours_Per_Week": {
+        "min": 5.0,
+        "max": 45.0,
+        "p01": 5.0,
+        "p99": 38.0,
+        "median": 22.0,
+        "integer": true
+      },
+      "CGPA": {
+        "min": 2.0,
+        "max": 4.0,
+        "p01": 2.43,
+        "p99": 3.77,
+        "median": 3.11,
+        "integer": false
+      },
+      "Programming_Skill": {
+        "min": 1.0,
+        "max": 10.0,
+        "p01": 3.0,
+        "p99": 10.0,
+        "median": 7.0,
+        "integer": true
+      },
+      "Projects_Completed": {
+        "min": 0.0,
+        "max": 15.0,
+        "p01": 3.0,
+        "p99": 14.0,
+        "median": 9.0,
+        "integer": true
+      },
+      "Certifications": {
+        "min": 0.0,
+        "max": 8.0,
+        "p01": 0.0,
+        "p99": 5.0,
+        "median": 2.0,
+        "integer": true
+      },
+      "Hackathons": {
+        "min": 0.0,
+        "max": 10.0,
+        "p01": 0.0,
+        "p99": 7.0,
+        "median": 3.0,
+        "integer": true
+      },
+      "Internships": {
+        "min": 0.0,
+        "max": 5.0,
+        "p01": 1.0,
+        "p99": 5.0,
+        "median": 4.0,
+        "integer": true
+      },
+      "Resume_Score": {
+        "min": 45.0,
+        "max": 100.0,
+        "p01": 69.0,
+        "p99": 100.0,
+        "median": 100.0,
+        "integer": true
+      },
+      "Communication_Skills": {
+        "min": 3.0,
+        "max": 10.0,
+        "p01": 5.0,
+        "p99": 10.0,
+        "median": 9.0,
+        "integer": true
+      },
+      "Teamwork": {
+        "min": 2.0,
+        "max": 10.0,
+        "p01": 4.0,
+        "p99": 10.0,
+        "median": 7.0,
+        "integer": true
+      },
+      "Problem_Solving": {
+        "min": 1.0,
+        "max": 10.0,
+        "p01": 3.0,
+        "p99": 10.0,
+        "median": 7.0,
+        "integer": true
+      },
+      "Interview_Score": {
+        "min": 17.0,
+        "max": 100.0,
+        "p01": 45.0,
+        "p99": 100.0,
+        "median": 78.0,
+        "integer": true
+      }
+    },
+    "ordinal": {
+      "University_Year": [
+        "Freshman",
+        "Sophomore",
+        "Junior",
+        "Senior"
+      ],
+      "Academic_Performance": [
+        "Poor",
+        "Average",
+        "Good",
+        "Excellent"
+      ],
+      "English_Proficiency": [
+        "Basic",
+        "Intermediate",
+        "Advanced"
+      ]
+    },
+    "nominal": {
+      "Major": [
+        "Artificial Intelligence",
+        "Business Analytics",
+        "Computer Science",
+        "Cybersecurity",
+        "Data Science",
+        "Electrical Engineering",
+        "Information Technology",
+        "Software Engineering"
+      ],
+      "GitHub_Profile": [
+        "No",
+        "Yes"
+      ],
+      "Leadership_Experience": [
+        "No",
+        "Yes"
+      ],
+      "LinkedIn_Profile": [
+        "No",
+        "Yes"
+      ]
+    }
+  },
+  "training_rows": 40000,
+  "test_rows": 10000,
+  "random_state": 42,
+  "cv_folds": 5,
+  "cv_tuned_roc_auc": 0.8116003823604313,
+  "test_metrics": {
+    "accuracy": 0.7788,
+    "balanced_acc": 0.732184190648558,
+    "precision": 0.892206335856462,
+    "recall": 0.8151895491803278,
+    "f1": 0.8519609155400883,
+    "roc_auc": 0.8029489219366996,
+    "pr_auc": 0.9191585816549354,
+    "pr_auc_not_placed": 0.5672786064033944
+  },
+  "test_metrics_ci95": {
+    "accuracy": [
+      0.7709,
+      0.7864
+    ],
+    "balanced_acc": [
+      0.7208266348242569,
+      0.7426006209512983
+    ],
+    "precision": [
+      0.8847063343165685,
+      0.8992292699979223
+    ],
+    "recall": [
+      0.8065765726908101,
+      0.8233803809364254
+    ],
+    "f1": [
+      0.8460493749049262,
+      0.857846407771683
+    ],
+    "roc_auc": [
+      0.7918644045663015,
+      0.8136409467950071
+    ],
+    "pr_auc": [
+      0.9116112663190286,
+      0.9262906190760221
+    ],
+    "pr_auc_not_placed": [
+      0.5441858150461727,
+      0.5887800826215656
+    ]
+  },
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "warning": "Educational model trained on a dataset of undocumented origin. Not for decisions about real students."
+}
