@@ -1,0 +1,90 @@
+{
+  "final_model": "Logistic Regression",
+  "decision_threshold": 0.19249838052463158,
+  "threshold_strategy": "recall_target",
+  "test_rows": 2000,
+  "test_positives": 400,
+  "test_prevalence": 0.2,
+  "roc_auc": 0.47035625,
+  "pr_auc": 0.18732534608181572,
+  "mcc_at_threshold": -0.023916768423001132,
+  "metrics_at_chosen_threshold": {
+    "threshold": 0.19249838052463158,
+    "tp": 308.0,
+    "fp": 1271.0,
+    "fn": 92.0,
+    "tn": 329.0,
+    "precision": 0.19506016466117795,
+    "recall": 0.77,
+    "specificity": 0.205625,
+    "f1": 0.31126831733198584,
+    "balanced_accuracy": 0.4878125,
+    "accuracy": 0.3185,
+    "pred_positive_rate": 0.7895,
+    "lift": 0.9753008233058897,
+    "cost_per_case": 0.8655
+  },
+  "metrics_at_default_threshold": {
+    "threshold": 0.5,
+    "tp": 0.0,
+    "fp": 0.0,
+    "fn": 400.0,
+    "tn": 1600.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "f1": 0.0,
+    "balanced_accuracy": 0.5,
+    "accuracy": 0.8,
+    "pred_positive_rate": 0.0,
+    "lift": 0.0,
+    "cost_per_case": 1.0
+  },
+  "bootstrap_ci95": {
+    "roc_auc": {
+      "estimate": 0.47035625,
+      "low": 0.43764082350436306,
+      "high": 0.5032996300723477
+    },
+    "pr_auc": {
+      "estimate": 0.18732534608181572,
+      "low": 0.1675986441002133,
+      "high": 0.21358354107359917
+    },
+    "balanced_accuracy": {
+      "estimate": 0.4878125,
+      "low": 0.46319676883207506,
+      "high": 0.5102272018092329
+    },
+    "precision": {
+      "estimate": 0.19506016466117795,
+      "low": 0.17632103254500103,
+      "high": 0.21369404674754552
+    },
+    "recall": {
+      "estimate": 0.77,
+      "low": 0.7285917474945592,
+      "high": 0.8111175710594315
+    },
+    "f1": {
+      "estimate": 0.31126831733198584,
+      "low": 0.2845532462022102,
+      "high": 0.33597700932331187
+    },
+    "accuracy": {
+      "estimate": 0.3185,
+      "low": 0.298,
+      "high": 0.3390125
+    }
+  },
+  "n_bootstrap": 1000,
+  "permutation_test": {
+    "n_permutations": 1000,
+    "p_value": 0.964035964035964,
+    "null_mean": 0.5000237453125
+  },
+  "no_skill_reference": {
+    "roc_auc": 0.5,
+    "pr_auc": 0.2
+  }
+}

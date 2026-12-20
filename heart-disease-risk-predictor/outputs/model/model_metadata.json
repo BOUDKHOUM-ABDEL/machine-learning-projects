@@ -1,0 +1,233 @@
+{
+  "model_name": "Logistic Regression",
+  "hyperparameters": {
+    "model__C": 0.0006337127949468615
+  },
+  "target": "Heart Disease Status",
+  "positive_label": "Yes",
+  "negative_label": "No",
+  "feature_order": [
+    "Age",
+    "Gender",
+    "Blood Pressure",
+    "Cholesterol Level",
+    "Exercise Habits",
+    "Smoking",
+    "Family Heart Disease",
+    "Diabetes",
+    "BMI",
+    "High Blood Pressure",
+    "Low HDL Cholesterol",
+    "High LDL Cholesterol",
+    "Alcohol Consumption",
+    "Stress Level",
+    "Sleep Hours",
+    "Sugar Consumption",
+    "Triglyceride Level",
+    "Fasting Blood Sugar",
+    "CRP Level",
+    "Homocysteine Level"
+  ],
+  "numeric_features": [
+    "Age",
+    "Blood Pressure",
+    "Cholesterol Level",
+    "BMI",
+    "Sleep Hours",
+    "Triglyceride Level",
+    "Fasting Blood Sugar",
+    "CRP Level",
+    "Homocysteine Level"
+  ],
+  "ordinal_features": [
+    "Exercise Habits",
+    "Stress Level",
+    "Sugar Consumption"
+  ],
+  "binary_features": [
+    "Gender",
+    "Smoking",
+    "Family Heart Disease",
+    "Diabetes",
+    "High Blood Pressure",
+    "Low HDL Cholesterol",
+    "High LDL Cholesterol"
+  ],
+  "nominal_features_with_missing_category": [
+    "Alcohol Consumption"
+  ],
+  "numeric_ranges": {
+    "Age": {
+      "min": 18.0,
+      "max": 80.0,
+      "median": 49.0
+    },
+    "Blood Pressure": {
+      "min": 120.0,
+      "max": 180.0,
+      "median": 150.0
+    },
+    "Cholesterol Level": {
+      "min": 150.0,
+      "max": 300.0,
+      "median": 226.0
+    },
+    "BMI": {
+      "min": 18.00283694367505,
+      "max": 39.99695379658124,
+      "median": 29.19743933080574
+    },
+    "Sleep Hours": {
+      "min": 4.000605495703501,
+      "max": 9.999952253817796,
+      "median": 6.9972151984470425
+    },
+    "Triglyceride Level": {
+      "min": 100.0,
+      "max": 400.0,
+      "median": 251.0
+    },
+    "Fasting Blood Sugar": {
+      "min": 80.0,
+      "max": 160.0,
+      "median": 120.0
+    },
+    "CRP Level": {
+      "min": 0.0036467123625,
+      "max": 14.997086730710286,
+      "median": 7.472216159560677
+    },
+    "Homocysteine Level": {
+      "min": 5.000236488356111,
+      "max": 19.99903699208996,
+      "median": 12.381935695664875
+    }
+  },
+  "categorical_values": {
+    "Gender": [
+      "Female",
+      "Male"
+    ],
+    "Exercise Habits": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "Smoking": [
+      "No",
+      "Yes"
+    ],
+    "Family Heart Disease": [
+      "No",
+      "Yes"
+    ],
+    "Diabetes": [
+      "No",
+      "Yes"
+    ],
+    "High Blood Pressure": [
+      "No",
+      "Yes"
+    ],
+    "Low HDL Cholesterol": [
+      "No",
+      "Yes"
+    ],
+    "High LDL Cholesterol": [
+      "No",
+      "Yes"
+    ],
+    "Alcohol Consumption": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "Stress Level": [
+      "High",
+      "Low",
+      "Medium"
+    ],
+    "Sugar Consumption": [
+      "High",
+      "Low",
+      "Medium"
+    ]
+  },
+  "categorical_modes": {
+    "Gender": "Female",
+    "Exercise Habits": "High",
+    "Smoking": "Yes",
+    "Family Heart Disease": "No",
+    "Diabetes": "Yes",
+    "High Blood Pressure": "Yes",
+    "Low HDL Cholesterol": "No",
+    "High LDL Cholesterol": "No",
+    "Alcohol Consumption": "Medium",
+    "Stress Level": "Medium",
+    "Sugar Consumption": "Low"
+  },
+  "decision_threshold": 0.19249838052463158,
+  "threshold_strategy": "recall_target",
+  "thresholds_all_strategies": {
+    "f1": 0.1753806417886145,
+    "youden": 0.19703400063827084,
+    "recall_target": 0.19249838052463158,
+    "cost": 0.1753806417886145
+  },
+  "target_recall": 0.8,
+  "cost_fn_over_fp": 5,
+  "prevalence_train": 0.2,
+  "metrics_test": {
+    "roc_auc": 0.47035625,
+    "pr_auc": 0.18732534608181572,
+    "balanced_accuracy": 0.4878125,
+    "precision": 0.19506016466117795,
+    "recall": 0.77,
+    "f1": 0.31126831733198584,
+    "accuracy": 0.3185
+  },
+  "metrics_test_ci95": {
+    "roc_auc": [
+      0.43764082350436306,
+      0.5032996300723477
+    ],
+    "pr_auc": [
+      0.1675986441002133,
+      0.21358354107359917
+    ],
+    "balanced_accuracy": [
+      0.46319676883207506,
+      0.5102272018092329
+    ],
+    "precision": [
+      0.17632103254500103,
+      0.21369404674754552
+    ],
+    "recall": [
+      0.7285917474945592,
+      0.8111175710594315
+    ],
+    "f1": [
+      0.2845532462022102,
+      0.33597700932331187
+    ],
+    "accuracy": [
+      0.298,
+      0.3390125
+    ]
+  },
+  "permutation_test_p": 0.964035964035964,
+  "cv_primary_metric": "roc_auc",
+  "cv_tuned_mean": 0.51543212890625,
+  "cv_tuned_std": 0.02083513322843449,
+  "scientific_warning": "Educational prototype only. This tool is NOT a medical device and must NOT be used to diagnose, screen, treat or make decisions about any real person. The dataset used for training has no documented origin and its structure suggests it may be simulated; its statistical signal is weak. A model trained on it cannot be assumed to transfer to real patients. Always consult a qualified health professional.",
+  "versions": {
+    "python": "3.13.7",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "joblib": "1.5.3"
+  },
+  "random_state": 42,
+  "created": "2026-12-20T20:48:55"
+}
