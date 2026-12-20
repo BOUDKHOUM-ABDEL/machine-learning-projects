@@ -196,6 +196,7 @@ def show_prediction_cards(roles, models, meta, residuals, frame, level, threshol
 
 
 def single_tab(models, meta, residuals, roles, level, threshold):
+    st.markdown('<div class="agri-section"><h2>Describe your farm</h2><p>Enter growing conditions to estimate crop yield in kg/ha.</p></div>', unsafe_allow_html=True)
     st.write("Describe a farm and press **Predict**. Fields show the training range as a hint; "
              "values outside it are accepted but trigger a warning.")
     with st.form("single_form"):
@@ -214,7 +215,7 @@ def single_tab(models, meta, residuals, roles, level, threshold):
         for i, col in enumerate(meta["categorical_features"]):
             with cat_cols[i % 3]:
                 values[col] = st.selectbox(col, meta["categorical_levels"][col])
-        submitted = st.form_submit_button("Predict", type="primary")
+        submitted = st.form_submit_button("🌿 Predict crop yield", type="primary", use_container_width=True)
     if submitted:
         values["sowing_date"] = sowing.isoformat()
         frame, _ = prepare_frame(pd.DataFrame([values]), meta)
@@ -222,6 +223,7 @@ def single_tab(models, meta, residuals, roles, level, threshold):
 
 
 def batch_tab(models, meta, residuals, roles, level):
+    st.markdown('<div class="agri-section"><h2>Analyze multiple farms</h2><p>Upload farm records and download the predicted yields.</p></div>', unsafe_allow_html=True)
     st.write("Upload a CSV with one farm per row. Required columns: "
              + ", ".join(f"`{c}`" for c in meta["features"] if c != "sowing_doy")
              + ", plus `sowing_date` (or `sowing_doy`). The text `None` is kept as a category.")
@@ -256,6 +258,7 @@ def batch_tab(models, meta, residuals, roles, level):
 
 
 def about_tab(meta):
+    st.markdown('<div class="agri-section"><h2>Behind the predictions</h2><p>Explore model performance, uncertainty and limitations.</p></div>', unsafe_allow_html=True)
     st.subheader("What this model is")
     st.write(
         f"- **Final model:** {meta['final_model']}\n"
@@ -299,10 +302,45 @@ def about_tab(meta):
 
 
 # --------------------------------------------------------------------------- main
+
+def apply_theme():
+    st.markdown("""
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap');
+    [data-testid="stAppViewContainer"]{background:linear-gradient(145deg,#f1f8f3,#ffffff 52%,#eff7f4);color:#183b31;font-family:'DM Sans',sans-serif}
+    [data-testid="block-container"]{max-width:1240px;padding-top:1.6rem;padding-bottom:3rem}
+    h1,h2,h3{font-family:'Outfit',sans-serif!important;letter-spacing:-.5px}
+    [data-testid="stSidebar"]{background:#102e29;border-right:1px solid #31564b}
+    [data-testid="stSidebar"] *{color:#e9f8f0}
+    [data-testid="stSidebar"] [data-baseweb="radio"] label{color:#e9f8f0}
+    .agri-brand{font:800 24px 'Outfit',sans-serif;color:#fff;margin:12px 0 25px}
+    .agri-hero{position:relative;overflow:hidden;border-radius:24px;padding:43px 45px;margin:8px 0 24px;background:radial-gradient(circle at 84% 30%,#337a56,transparent 38%),linear-gradient(115deg,#123b32,#174a3b 62%,#295c42);box-shadow:0 20px 44px #183b3124;color:white}
+    .agri-hero:after{content:'🌾';position:absolute;right:7%;top:3%;font-size:145px;opacity:.25;transform:rotate(-15deg);pointer-events:none}
+    .agri-kicker{font-size:12px;letter-spacing:2px;font-weight:800;color:#b4f2bd;margin-bottom:15px}
+    .agri-title{font:800 clamp(30px,4vw,52px)/1.08 'Outfit',sans-serif;letter-spacing:-1.5px;color:white;margin:0 0 15px;max-width:670px}
+    .agri-sub{max-width:570px;color:#d1e9db;font-size:15px;line-height:1.75;margin:0}
+    .agri-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+    .agri-pills span{border:1px solid #ffffff50;background:#ffffff14;padding:7px 13px;border-radius:30px;font-size:12px;font-weight:700}
+    .agri-section{margin:24px 0 14px}.agri-section h2{font-size:25px;margin:0;color:#173e32}.agri-section p{font-size:14px;color:#62796f;margin:5px 0}
+    [data-testid="stTabs"] [data-baseweb="tab-list"]{gap:8px;background:#e4f0e8;padding:6px;border-radius:14px;margin-bottom:15px}
+    [data-testid="stTabs"] button[role="tab"]{border-radius:10px;padding:10px 18px;font-weight:700;color:#526f61}
+    [data-testid="stTabs"] button[aria-selected="true"]{background:white;color:#167b4f;box-shadow:0 3px 10px #173e3215}
+    [data-testid="stTabs"] [data-baseweb="tab-highlight"]{display:none}
+    div.stButton button[kind="primary"],div[data-testid="stFormSubmitButton"] button[kind="primary"]{background:linear-gradient(110deg,#14945f,#0e806b);color:white;border:0;border-radius:12px;padding:12px 25px;font-weight:800;box-shadow:0 7px 20px #0d805b35}
+    [data-testid="stMetric"]{background:#f4fbf5;padding:20px;border:1px solid #dbece1;border-radius:15px}
+    [data-testid="stMetricValue"]{color:#117950;font-family:'Outfit',sans-serif}
+    [data-testid="stAlert"]{border-radius:12px}
+    [data-testid="stForm"]{border:1px solid #dcebe0;border-radius:20px;background:#ffffffdd;padding:24px;box-shadow:0 8px 25px #193b3210}
+    [data-testid="stNumberInput"] input,[data-testid="stSelectbox"]>div>div{border-radius:10px}
+    .agri-footer{text-align:center;color:#819b8c;font-size:12px;padding:20px 0}
+    @media(max-width:700px){.agri-hero{padding:28px 22px}.agri-hero:after{font-size:80px;right:-8%;top:22%}[data-testid="block-container"]{padding-left:1rem;padding-right:1rem}[data-testid="stTabs"] button[role="tab"]{padding:8px;font-size:12px}}
+    </style>
+    """, unsafe_allow_html=True)
+
 def main() -> None:
     st.set_page_config(page_title="AgriYield Predictor", page_icon="🌾", layout="wide")
-    st.title("🌾 AgriYield Predictor")
-    st.caption("Educational demonstration - crop yield (kg per hectare) from farm conditions")
+    apply_theme()
+    st.markdown("""<div class="agri-hero"><div class="agri-kicker">AGRIYIELD / SMART FARMING INTELLIGENCE</div><h1 class="agri-title">Grow smarter.<br>Predict with confidence.</h1><p class="agri-sub">Explore crop yield estimates based on farm conditions, compare models and analyze multiple farms from one dashboard.</p><div class="agri-pills"><span>🌱 Crop yield estimates</span><span>📊 Model comparison</span><span>📁 Batch analysis</span></div></div>""", unsafe_allow_html=True)
 
     try:
         models, meta, residuals = load_artifacts()
@@ -314,7 +352,8 @@ def main() -> None:
 
     warning_banner(meta)
 
-    st.sidebar.header("Settings")
+    st.sidebar.markdown('<div class="agri-brand">🌾 AgriYield</div>', unsafe_allow_html=True)
+    st.sidebar.header("⚙️ Prediction settings")
     choice = st.sidebar.radio("Model(s) to show", ["Both", "Final model", "Comparison model"])
     roles = {"Both": ["final", "comparison"], "Final model": ["final"],
              "Comparison model": ["comparison"]}[choice]
@@ -332,7 +371,7 @@ def main() -> None:
     st.sidebar.caption("Regression models have no classification threshold: the interval level and the "
                        "yield alert threshold play that role here.")
 
-    tab_single, tab_batch, tab_about = st.tabs(["Single prediction", "Batch prediction", "About the model"])
+    tab_single, tab_batch, tab_about = st.tabs(["🌱  Farm prediction", "📁  Batch analysis", "📊  Model insights"])
     with tab_single:
         single_tab(models, meta, residuals, roles, level, threshold)
     with tab_batch:
@@ -342,6 +381,7 @@ def main() -> None:
 
     st.divider()
     st.caption(meta["scientific_warning"])
+    st.markdown('<div class="agri-footer">AGRIYIELD · Educational crop-yield estimates, not guaranteed harvest outcomes.</div>', unsafe_allow_html=True)
 
 
 if __name__ == "__main__":
