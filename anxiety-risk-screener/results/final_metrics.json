@@ -1,0 +1,81 @@
+{
+  "model": "Logistic Regression",
+  "decision_threshold": 0.62,
+  "n_test": 125,
+  "test_prevalence_high": 0.704,
+  "test_metrics_at_threshold": {
+    "accuracy": {
+      "estimate": 0.728,
+      "ci_low": 0.648,
+      "ci_high": 0.808,
+      "baseline": 0.704,
+      "cv_estimate": 0.7226666666666667
+    },
+    "balanced_accuracy": {
+      "estimate": 0.6736793611793612,
+      "ci_low": 0.5842243313777628,
+      "ci_high": 0.7640788469991651,
+      "baseline": 0.5,
+      "cv_estimate": 0.669021294021294
+    },
+    "precision": {
+      "estimate": 0.8068181818181818,
+      "ci_low": 0.7171401515151514,
+      "ci_high": 0.8860831415420022,
+      "baseline": 0.704,
+      "cv_estimate": 0.8045824204730869
+    },
+    "recall": {
+      "estimate": 0.8068181818181818,
+      "ci_low": 0.7204071597167585,
+      "ci_high": 0.8888888888888888,
+      "baseline": 1.0,
+      "cv_estimate": 0.8005050505050505
+    },
+    "specificity": {
+      "estimate": 0.5405405405405406,
+      "ci_low": 0.3845588235294118,
+      "ci_high": 0.7000531914893614,
+      "baseline": 0.0,
+      "cv_estimate": 0.5375375375375375
+    },
+    "f1": {
+      "estimate": 0.8068181818181818,
+      "ci_low": 0.7374154660394002,
+      "ci_high": 0.8673469387755102,
+      "baseline": 0.8262910798122065,
+      "cv_estimate": 0.8025262455036873
+    },
+    "roc_auc": {
+      "estimate": 0.7266584766584766,
+      "ci_low": 0.6232244628140536,
+      "ci_high": 0.819306794025895,
+      "baseline": 0.5,
+      "cv_estimate": 0.7499021896889001
+    },
+    "pr_auc": {
+      "estimate": 0.8602083667795711,
+      "ci_low": 0.7783323910815282,
+      "ci_high": 0.9283281115655696,
+      "baseline": 0.704,
+      "cv_estimate": 0.8688769139971568
+    }
+  },
+  "test_metrics_at_0.5": {
+    "accuracy": 0.712,
+    "balanced_accuracy": 0.5761670761670762,
+    "precision": 0.7407407407407407,
+    "recall": 0.9090909090909091,
+    "f1": 0.8163265306122449,
+    "roc_auc": 0.7266584766584766,
+    "pr_auc": 0.8602083667795711,
+    "specificity": 0.24324324324324326
+  },
+  "confusion_matrix": {
+    "true_not_high_pred_not_high": 20,
+    "true_not_high_pred_high": 17,
+    "true_high_pred_not_high": 17,
+    "true_high_pred_high": 71
+  },
+  "bootstrap_resamples": 2000
+}

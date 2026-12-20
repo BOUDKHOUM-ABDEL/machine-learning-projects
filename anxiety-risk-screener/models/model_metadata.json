@@ -1,0 +1,188 @@
+{
+  "app_name": "Anxiety Risk Screener",
+  "created_utc": "2026-12-20T21:06:58+00:00",
+  "model_name": "Logistic Regression",
+  "model_hyperparameters": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 1000,
+    "n_jobs": null,
+    "penalty": "deprecated",
+    "random_state": null,
+    "solver": "lbfgs",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "features": [
+    "daily_screen_time_min",
+    "num_app_switches",
+    "sleep_hours",
+    "notification_count",
+    "social_media_time_min",
+    "focus_score",
+    "mood_score"
+  ],
+  "feature_ranges_train": {
+    "daily_screen_time_min": {
+      "min": 180.0,
+      "p01": 238.266,
+      "p10": 282.74,
+      "median": 358.9,
+      "p90": 437.66,
+      "p99": 501.2139999999999,
+      "max": 591.2,
+      "mean": 358.42053333333337,
+      "std": 60.12235500965767
+    },
+    "num_app_switches": {
+      "min": 30.0,
+      "p01": 32.74,
+      "p10": 41.0,
+      "median": 50.0,
+      "p90": 59.0,
+      "p99": 67.51999999999998,
+      "max": 72.0,
+      "mean": 50.0,
+      "std": 7.258776726983171
+    },
+    "sleep_hours": {
+      "min": 3.0,
+      "p01": 3.5740000000000003,
+      "p10": 5.1,
+      "median": 6.5,
+      "p90": 8.060000000000002,
+      "p99": 9.051999999999998,
+      "max": 10.0,
+      "mean": 6.525066666666666,
+      "std": 1.1827010386740051
+    },
+    "notification_count": {
+      "min": 20.0,
+      "p01": 20.0,
+      "p10": 46.4,
+      "median": 79.0,
+      "p90": 108.0,
+      "p99": 129.26,
+      "max": 158.0,
+      "mean": 78.44266666666667,
+      "std": 24.20613996739695
+    },
+    "social_media_time_min": {
+      "min": 30.0,
+      "p01": 30.0,
+      "p10": 69.1,
+      "median": 121.1,
+      "p90": 177.94000000000003,
+      "p99": 231.4619999999999,
+      "max": 296.7,
+      "mean": 122.82453333333335,
+      "std": 44.11989057216508
+    },
+    "focus_score": {
+      "min": 5.5,
+      "p01": 5.7,
+      "p10": 6.2,
+      "median": 7.0,
+      "p90": 7.8,
+      "p99": 8.426,
+      "max": 8.6,
+      "mean": 7.018399999999999,
+      "std": 0.6259603103715345
+    },
+    "mood_score": {
+      "min": 7.4,
+      "p01": 7.674,
+      "p10": 8.3,
+      "median": 9.0,
+      "p90": 9.660000000000002,
+      "p99": 10.0,
+      "max": 10.0,
+      "mean": 8.977866666666666,
+      "std": 0.5176207739234854
+    }
+  },
+  "target": {
+    "name": "high_anxiety",
+    "source_column": "anxiety_level",
+    "definition": "anxiety_level >= 8",
+    "classes": {
+      "0": "Not high",
+      "1": "High"
+    }
+  },
+  "decision_threshold": 0.62,
+  "threshold_rule": "max balanced accuracy, recall >= 0.8",
+  "training_rows": 375,
+  "test_rows": 125,
+  "training_prevalence_high": 0.704,
+  "cv": {
+    "scheme": "5-fold stratified, 3 repeats",
+    "roc_auc_mean": 0.7499021896889001,
+    "roc_auc_std": 0.05601310048122044
+  },
+  "test_metrics": {
+    "accuracy": {
+      "estimate": 0.728,
+      "ci_low": 0.648,
+      "ci_high": 0.808
+    },
+    "balanced_accuracy": {
+      "estimate": 0.6736793611793612,
+      "ci_low": 0.5842243313777628,
+      "ci_high": 0.7640788469991651
+    },
+    "precision": {
+      "estimate": 0.8068181818181818,
+      "ci_low": 0.7171401515151514,
+      "ci_high": 0.8860831415420022
+    },
+    "recall": {
+      "estimate": 0.8068181818181818,
+      "ci_low": 0.7204071597167585,
+      "ci_high": 0.8888888888888888
+    },
+    "specificity": {
+      "estimate": 0.5405405405405406,
+      "ci_low": 0.3845588235294118,
+      "ci_high": 0.7000531914893614
+    },
+    "f1": {
+      "estimate": 0.8068181818181818,
+      "ci_low": 0.7374154660394002,
+      "ci_high": 0.8673469387755102
+    },
+    "roc_auc": {
+      "estimate": 0.7266584766584766,
+      "ci_low": 0.6232244628140536,
+      "ci_high": 0.819306794025895
+    },
+    "pr_auc": {
+      "estimate": 0.8602083667795711,
+      "ci_low": 0.7783323910815282,
+      "ci_high": 0.9283281115655696
+    }
+  },
+  "test_baseline": {
+    "accuracy": 0.704,
+    "balanced_accuracy": 0.5,
+    "precision": 0.704,
+    "recall": 1.0,
+    "specificity": 0.0,
+    "f1": 0.8262910798122065,
+    "roc_auc": 0.5,
+    "pr_auc": 0.704
+  },
+  "scientific_warning": "This model is a statistical exploration built on a small dataset (500 records) whose origin is undocumented and which may be synthetic. It captures associations measured at the same moment, not causes, and it cannot diagnose anxiety or any other health condition. Do not use it for clinical, educational, employment, insurance or any other decision about a person. For concerns about mental health, consult a qualified professional.",
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  }
+}

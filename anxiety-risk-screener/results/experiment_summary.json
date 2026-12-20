@@ -1,0 +1,407 @@
+{
+  "parameters": {
+    "data_path": "data/mental_health_digital_behavior_data.csv",
+    "raw_target": "anxiety_level",
+    "anxiety_threshold": 8,
+    "excluded_columns": [
+      "anxiety_level",
+      "digital_wellbeing_score"
+    ],
+    "random_state": 42,
+    "test_size": 0.25,
+    "cv": "5-fold x 3 repeats",
+    "min_recall": 0.8,
+    "n_bootstrap": 2000
+  },
+  "data": {
+    "rows": 500,
+    "features": [
+      "daily_screen_time_min",
+      "num_app_switches",
+      "sleep_hours",
+      "notification_count",
+      "social_media_time_min",
+      "focus_score",
+      "mood_score"
+    ],
+    "train_rows": 375,
+    "test_rows": 125,
+    "prevalence_high": 0.704
+  },
+  "candidates_tuned": [
+    "Logistic Regression",
+    "Extra Trees",
+    "Gradient Boosting"
+  ],
+  "tuning_effect": [
+    {
+      "model": "Logistic Regression",
+      "untuned_auc": 0.7499021896889001,
+      "tuned_auc": 0.7500165407466475,
+      "gain": 0.00011435105774729356,
+      "fold_std_untuned": 0.05601310048122044,
+      "gain_over_fold_std": 0.0020415055900294635,
+      "share_folds_improved": 0.13333333333333333,
+      "corrected_p": 0.7167357690846392,
+      "verdict": "within noise"
+    },
+    {
+      "model": "Extra Trees",
+      "untuned_auc": 0.7410467711123988,
+      "tuned_auc": 0.7634421771829482,
+      "gain": 0.022395406070549625,
+      "fold_std_untuned": 0.045404414660698784,
+      "gain_over_fold_std": 0.49324292005320514,
+      "share_folds_improved": 0.8666666666666667,
+      "corrected_p": 0.058505423766504555,
+      "verdict": "within noise"
+    },
+    {
+      "model": "Gradient Boosting",
+      "untuned_auc": 0.7325233148038727,
+      "tuned_auc": 0.7629754508548601,
+      "gain": 0.03045213605098753,
+      "fold_std_untuned": 0.047691214374663025,
+      "gain_over_fold_std": 0.6385271679549824,
+      "share_folds_improved": 0.9333333333333333,
+      "corrected_p": 0.021305765477611073,
+      "verdict": "within noise"
+    }
+  ],
+  "best_params": {
+    "Logistic Regression": {
+      "C": 1.1462107403425035
+    },
+    "Extra Trees": {
+      "max_depth": 3,
+      "max_features": 1.0,
+      "min_samples_leaf": 2,
+      "n_estimators": 300
+    },
+    "Gradient Boosting": {
+      "learning_rate": 0.01,
+      "max_depth": 1,
+      "min_samples_leaf": 20,
+      "n_estimators": 300,
+      "subsample": 0.6
+    }
+  },
+  "selection_table": [
+    {
+      "candidate": "Logistic Regression",
+      "variant": "default",
+      "key": "Logistic Regression",
+      "cv_roc_auc": 0.7499021896889001,
+      "cv_roc_auc_std": 0.05601310048122044,
+      "cv_pr_auc": 0.8688769139971568,
+      "train_cv_gap": 0.024292459505749098,
+      "interpretability": 3,
+      "fit_time_s": 0.006953399992198683,
+      "tied_with_best": true
+    },
+    {
+      "candidate": "Extra Trees",
+      "variant": "default",
+      "key": "Extra Trees",
+      "cv_roc_auc": 0.7410467711123988,
+      "cv_roc_auc_std": 0.045404414660698784,
+      "cv_pr_auc": 0.8688526113424586,
+      "train_cv_gap": 0.17302639296076538,
+      "interpretability": 1,
+      "fit_time_s": 0.2762090000032913,
+      "tied_with_best": true
+    },
+    {
+      "candidate": "Gradient Boosting",
+      "variant": "default",
+      "key": "Gradient Boosting",
+      "cv_roc_auc": 0.7325233148038727,
+      "cv_roc_auc_std": 0.047691214374663025,
+      "cv_pr_auc": 0.8570231718576422,
+      "train_cv_gap": 0.17544146816091033,
+      "interpretability": 1,
+      "fit_time_s": 0.1433848000015132,
+      "tied_with_best": true
+    }
+  ],
+  "final_model": "Logistic Regression",
+  "threshold_rules": [
+    {
+      "model": "Logistic Regression (tuned)",
+      "rule": "A",
+      "rule_name": "max balanced accuracy",
+      "threshold": 0.7,
+      "recall": 0.7083333333333334,
+      "specificity": 0.6576576576576576,
+      "false_alarm_rate": 0.3423423423423424,
+      "precision": 0.8311024444411661,
+      "balanced_accuracy": 0.6829954954954957,
+      "f1": 0.7647897747649894,
+      "pct_flagged": 0.6,
+      "plateau_low": 0.63,
+      "plateau_high": 0.77
+    },
+    {
+      "model": "Logistic Regression (tuned)",
+      "rule": "B",
+      "rule_name": "max balanced accuracy, recall >= 0.8",
+      "threshold": 0.62,
+      "recall": 0.8005050505050505,
+      "specificity": 0.5375375375375375,
+      "false_alarm_rate": 0.4624624624624625,
+      "precision": 0.8045824204730869,
+      "balanced_accuracy": 0.669021294021294,
+      "f1": 0.8025262455036873,
+      "pct_flagged": 0.7004444444444444,
+      "plateau_low": 0.55,
+      "plateau_high": 0.62
+    },
+    {
+      "model": "Logistic Regression (tuned)",
+      "rule": "C",
+      "rule_name": "max F1",
+      "threshold": 0.32,
+      "recall": 0.9848484848484849,
+      "specificity": 0.13213213213213212,
+      "false_alarm_rate": 0.8678678678678678,
+      "precision": 0.7296549851280596,
+      "balanced_accuracy": 0.5584903084903085,
+      "f1": 0.838257208698021,
+      "pct_flagged": 0.9502222222222222,
+      "plateau_low": NaN,
+      "plateau_high": NaN
+    },
+    {
+      "model": "Extra Trees (tuned)",
+      "rule": "A",
+      "rule_name": "max balanced accuracy",
+      "threshold": 0.74,
+      "recall": 0.5770202020202021,
+      "specificity": 0.8138138138138138,
+      "false_alarm_rate": 0.1861861861861862,
+      "precision": 0.8808199058530622,
+      "balanced_accuracy": 0.695417007917008,
+      "f1": 0.6972165739779395,
+      "pct_flagged": 0.4613333333333333,
+      "plateau_low": 0.74,
+      "plateau_high": 0.76
+    },
+    {
+      "model": "Extra Trees (tuned)",
+      "rule": "B",
+      "rule_name": "max balanced accuracy, recall >= 0.8",
+      "threshold": 0.64,
+      "recall": 0.8143939393939394,
+      "specificity": 0.49849849849849853,
+      "false_alarm_rate": 0.5015015015015014,
+      "precision": 0.7943048726260887,
+      "balanced_accuracy": 0.6564462189462189,
+      "f1": 0.8042050476295312,
+      "pct_flagged": 0.7217777777777777,
+      "plateau_low": 0.62,
+      "plateau_high": 0.64
+    },
+    {
+      "model": "Extra Trees (tuned)",
+      "rule": "C",
+      "rule_name": "max F1",
+      "threshold": 0.52,
+      "recall": 0.970959595959596,
+      "specificity": 0.20120120120120122,
+      "false_alarm_rate": 0.7987987987987988,
+      "precision": 0.742978186734148,
+      "balanced_accuracy": 0.5860803985803985,
+      "f1": 0.8418016610841578,
+      "pct_flagged": 0.9199999999999999,
+      "plateau_low": NaN,
+      "plateau_high": NaN
+    },
+    {
+      "model": "Gradient Boosting (tuned)",
+      "rule": "A",
+      "rule_name": "max balanced accuracy",
+      "threshold": 0.73,
+      "recall": 0.6325757575757576,
+      "specificity": 0.7387387387387387,
+      "false_alarm_rate": 0.26126126126126126,
+      "precision": 0.8522449559533959,
+      "balanced_accuracy": 0.6856572481572482,
+      "f1": 0.7258106676210124,
+      "pct_flagged": 0.5226666666666667,
+      "plateau_low": 0.7,
+      "plateau_high": 0.73
+    },
+    {
+      "model": "Gradient Boosting (tuned)",
+      "rule": "B",
+      "rule_name": "max balanced accuracy, recall >= 0.8",
+      "threshold": 0.65,
+      "recall": 0.8106060606060606,
+      "specificity": 0.48948948948948945,
+      "false_alarm_rate": 0.5105105105105106,
+      "precision": 0.7908912029579552,
+      "balanced_accuracy": 0.650047775047775,
+      "f1": 0.8002455809923926,
+      "pct_flagged": 0.7217777777777777,
+      "plateau_low": 0.65,
+      "plateau_high": 0.65
+    },
+    {
+      "model": "Gradient Boosting (tuned)",
+      "rule": "C",
+      "rule_name": "max F1",
+      "threshold": 0.45,
+      "recall": 0.9760101010101011,
+      "specificity": 0.15615615615615616,
+      "false_alarm_rate": 0.8438438438438438,
+      "precision": 0.7336969793491533,
+      "balanced_accuracy": 0.5660831285831286,
+      "f1": 0.8375517276242074,
+      "pct_flagged": 0.9368888888888889,
+      "plateau_low": NaN,
+      "plateau_high": NaN
+    }
+  ],
+  "target_robustness": [
+    {
+      "threshold": 8,
+      "prevalence_high": 0.704,
+      "roc_auc": 0.7499021896889001,
+      "roc_auc_std": 0.05601310048122044,
+      "pr_auc": 0.8688769139971568,
+      "pr_auc_no_skill": 0.704
+    },
+    {
+      "threshold": 9,
+      "prevalence_high": 0.5893333333333334,
+      "roc_auc": 0.7480988378407732,
+      "roc_auc_std": 0.06114327179385264,
+      "pr_auc": 0.8052475926805513,
+      "pr_auc_no_skill": 0.5893333333333334
+    },
+    {
+      "threshold": 10,
+      "prevalence_high": 0.4693333333333333,
+      "roc_auc": 0.7419187355854023,
+      "roc_auc_std": 0.056792261198739716,
+      "pr_auc": 0.7172202681149594,
+      "pr_auc_no_skill": 0.4693333333333333
+    }
+  ],
+  "permutation_importance": [
+    {
+      "index": "notification_count",
+      "mean_auc_drop": 0.16439891117905886,
+      "std_over_folds": 0.0747081028130514
+    },
+    {
+      "index": "social_media_time_min",
+      "mean_auc_drop": 0.10956614960101423,
+      "std_over_folds": 0.045708500144930546
+    },
+    {
+      "index": "num_app_switches",
+      "mean_auc_drop": -9.412449732385528e-05,
+      "std_over_folds": 0.0012153109380125017
+    },
+    {
+      "index": "focus_score",
+      "mean_auc_drop": -0.0014978458784857618,
+      "std_over_folds": 0.0029381632984031535
+    },
+    {
+      "index": "daily_screen_time_min",
+      "mean_auc_drop": -0.001665772701457706,
+      "std_over_folds": 0.002497195190744343
+    },
+    {
+      "index": "mood_score",
+      "mean_auc_drop": -0.0032904564672407155,
+      "std_over_folds": 0.004617769894338218
+    },
+    {
+      "index": "sleep_hours",
+      "mean_auc_drop": -0.004870709684081307,
+      "std_over_folds": 0.008320692938338165
+    }
+  ],
+  "coefficients": [
+    {
+      "index": "notification_count",
+      "coef_per_SD": 0.8747908489394594,
+      "odds_ratio_per_SD": 2.398373619120002,
+      "boot_ci_low": 0.5957384943569546,
+      "boot_ci_high": 1.1926436539737515,
+      "share_same_sign": 1.0,
+      "coef_per_unit": 0.036187495234247836,
+      "odds_ratio_per_unit": 1.0368502327443745
+    },
+    {
+      "index": "social_media_time_min",
+      "coef_per_SD": 0.7160393893283371,
+      "odds_ratio_per_SD": 2.0463124926621674,
+      "boot_ci_low": 0.44971526282863367,
+      "boot_ci_high": 1.0530660976889314,
+      "share_same_sign": 1.0,
+      "coef_per_unit": 0.016251083420817648,
+      "odds_ratio_per_unit": 1.0163838505049398
+    },
+    {
+      "index": "sleep_hours",
+      "coef_per_SD": 0.05744880082918339,
+      "odds_ratio_per_SD": 1.0591310426353602,
+      "boot_ci_low": -0.19937300566846383,
+      "boot_ci_high": 0.28250983749882697,
+      "share_same_sign": 0.7233333333333334,
+      "coef_per_unit": 0.04863913270324005,
+      "odds_ratio_per_unit": 1.04984142893541
+    },
+    {
+      "index": "num_app_switches",
+      "coef_per_SD": 0.02971986247926616,
+      "odds_ratio_per_SD": 1.0301659054048768,
+      "boot_ci_low": -0.22914162134754007,
+      "boot_ci_high": 0.28088129924084954,
+      "share_same_sign": 0.6133333333333333,
+      "coef_per_unit": 0.004099804899831449,
+      "odds_ratio_per_unit": 1.0041082205969147
+    },
+    {
+      "index": "mood_score",
+      "coef_per_SD": -0.027473732816317167,
+      "odds_ratio_per_SD": 0.9729002375670687,
+      "boot_ci_low": -0.2832510764040387,
+      "boot_ci_high": 0.23642592247027872,
+      "share_same_sign": 0.5933333333333334,
+      "coef_per_unit": -0.0531478628224733,
+      "odds_ratio_per_unit": 0.9482397927037769
+    },
+    {
+      "index": "daily_screen_time_min",
+      "coef_per_SD": -0.017000502009545615,
+      "odds_ratio_per_SD": 0.9831431910875191,
+      "boot_ci_low": -0.2700184403945043,
+      "boot_ci_high": 0.24449377407514936,
+      "share_same_sign": 0.5566666666666666,
+      "coef_per_unit": -0.0002831428472566522,
+      "odds_ratio_per_unit": 0.9997168972338963
+    },
+    {
+      "index": "focus_score",
+      "coef_per_SD": 0.0075868319320603565,
+      "odds_ratio_per_SD": 1.0076156848627322,
+      "boot_ci_low": -0.273180535598229,
+      "boot_ci_high": 0.2805884755702872,
+      "share_same_sign": 0.52,
+      "coef_per_unit": 0.012136501082754944,
+      "odds_ratio_per_unit": 1.0122104472585047
+    }
+  ],
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  }
+}
