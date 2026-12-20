@@ -1,0 +1,11 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+joblib>=1.3
+jupyter>=1.0
+streamlit>=1.32
+# optional, for the SHAP plot in notebook section 14.4
+# shap>=0.44
