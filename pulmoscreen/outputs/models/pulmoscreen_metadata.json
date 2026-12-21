@@ -1,0 +1,170 @@
+{
+  "app_name": "PulmoScreen",
+  "created_utc": "2026-12-21T14:09:52+00:00",
+  "model_name": "Logistic Regression (tuned)",
+  "estimator": "LogisticRegression",
+  "hyperparameters": {
+    "C": 18.48066535129012,
+    "class_weight": "balanced",
+    "dual": false,
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "l1_ratio": 0.0,
+    "max_iter": 2000,
+    "n_jobs": null,
+    "penalty": "l1",
+    "random_state": 42,
+    "solver": "liblinear",
+    "tol": 0.0001,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "feature_order": [
+    "GENDER",
+    "AGE",
+    "SMOKING",
+    "YELLOW_FINGERS",
+    "ANXIETY",
+    "PEER_PRESSURE",
+    "CHRONIC_DISEASE",
+    "FATIGUE",
+    "ALLERGY",
+    "WHEEZING",
+    "ALCOHOL_CONSUMING",
+    "COUGHING",
+    "SHORTNESS_OF_BREATH",
+    "SWALLOWING_DIFFICULTY",
+    "CHEST_PAIN"
+  ],
+  "numeric_features": [
+    "AGE"
+  ],
+  "binary_features": [
+    "SMOKING",
+    "YELLOW_FINGERS",
+    "ANXIETY",
+    "PEER_PRESSURE",
+    "CHRONIC_DISEASE",
+    "FATIGUE",
+    "ALLERGY",
+    "WHEEZING",
+    "ALCOHOL_CONSUMING",
+    "COUGHING",
+    "SHORTNESS_OF_BREATH",
+    "SWALLOWING_DIFFICULTY",
+    "CHEST_PAIN"
+  ],
+  "categorical_features": [
+    "GENDER"
+  ],
+  "binary_coding_assumption": {
+    "1": "No",
+    "2": "Yes"
+  },
+  "gender_values": [
+    "F",
+    "M"
+  ],
+  "training_ranges": {
+    "AGE": [
+      38.0,
+      87.0
+    ]
+  },
+  "target": {
+    "name": "LUNG_CANCER",
+    "positive_label": "YES",
+    "encoding": {
+      "NO": 0,
+      "YES": 1
+    }
+  },
+  "score_type": "probability",
+  "threshold": {
+    "value": 0.2757714252590753,
+    "strategy": "target_recall",
+    "default_threshold": 0.5,
+    "target_recall": 0.95,
+    "target_precision": 0.95
+  },
+  "oof_operating_point": {
+    "recall": 0.9526315789473684,
+    "specificity": 0.7,
+    "precision": 0.9526315789473684,
+    "f1": 0.9526315789473684,
+    "bal_acc": 0.8263157894736841
+  },
+  "cv_metrics": {
+    "cv_roc_auc": 0.9054093567251463,
+    "cv_roc_auc_std": 0.054961399823400744,
+    "cv_pr_auc": 0.9837354429274847,
+    "cv_pr_auc_std": 0.010350344623906825,
+    "cv_bal_acc": 0.789766081871345,
+    "cv_bal_acc_std": 0.0877892369476329,
+    "cv_specificity": 0.7111111111111111,
+    "cv_specificity_std": 0.18329725474726458,
+    "cv_recall": 0.868421052631579,
+    "cv_recall_std": 0.05356318364201131,
+    "cv_precision": 0.9512714501742559,
+    "cv_precision_std": 0.02877237290852724,
+    "cv_f1": 0.9067689656163941,
+    "cv_f1_std": 0.03052654489197942,
+    "cv_accuracy": 0.846969696969697,
+    "cv_accuracy_std": 0.04583176806743689,
+    "cv_time_s": 0.34807029998046346
+  },
+  "test_metrics": {
+    "roc_auc": 0.953125,
+    "pr_auc": 0.9925371569082178,
+    "bal_acc": 0.8958333333333333,
+    "recall": 0.9166666666666666,
+    "specificity": 0.875,
+    "precision": 0.9777777777777777,
+    "f1": 0.946236559139785,
+    "accuracy": 0.9107142857142857
+  },
+  "test_ci95": {
+    "roc_auc": [
+      0.890625,
+      0.9947916666666666
+    ],
+    "pr_auc": [
+      0.9831228842270533,
+      0.9991496598639455
+    ],
+    "bal_acc": [
+      0.7604166666666667,
+      0.9895833333333333
+    ],
+    "recall": [
+      0.8333333333333334,
+      0.9791666666666666
+    ],
+    "specificity": [
+      0.625,
+      1.0
+    ],
+    "precision": [
+      0.9347826086956522,
+      1.0
+    ],
+    "f1": [
+      0.8964783565663976,
+      0.9894736842105263
+    ],
+    "accuracy": [
+      0.8388392857142858,
+      0.9821428571428571
+    ]
+  },
+  "n_train": 220,
+  "n_test": 56,
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "scientific_warning": "Educational prototype trained on a very small self-reported survey (not clinical data). It is NOT a medical device and must NOT be used to diagnose, exclude or screen for lung cancer. A prediction cannot replace a medical examination: anyone with symptoms or concerns should see a doctor."
+}
