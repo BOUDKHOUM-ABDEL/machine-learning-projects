@@ -1,0 +1,56 @@
+{
+  "model": "HistGradientBoosting",
+  "test_metrics": {
+    "accuracy": 0.9832142857142857,
+    "balanced_accuracy": 0.9832142857142856,
+    "f1_macro": 0.9832195781580777,
+    "roc_auc_ovr": 0.9997778846153845,
+    "top2_accuracy": 1.0,
+    "log_loss": 0.04013493910900379,
+    "pr_auc_macro": 0.997229136276596,
+    "mcc": 0.9819234815619576
+  },
+  "bootstrap_ci95": {
+    "accuracy": {
+      "estimate": 0.9832142857142857,
+      "low": 0.9782142857142857,
+      "high": 0.9878571428571429
+    },
+    "balanced_accuracy": {
+      "estimate": 0.9832142857142856,
+      "low": 0.978453836273367,
+      "high": 0.9876999389586516
+    },
+    "f1_macro": {
+      "estimate": 0.9832195781580777,
+      "low": 0.9784844210603126,
+      "high": 0.987677350081339
+    },
+    "roc_auc_ovr": {
+      "estimate": 0.9997778846153845,
+      "low": 0.9996658137186215,
+      "high": 0.9998751593516229
+    },
+    "pr_auc_macro": {
+      "estimate": 0.997229136276596,
+      "low": 0.9958337530218394,
+      "high": 0.9983871256684979
+    }
+  },
+  "bootstrap_resamples": 1000,
+  "cv_reference": {
+    "tuned_cv_f1_mean": 0.986084407832329,
+    "tuned_cv_f1_std": 0.0026579870160614648
+  },
+  "confidence_threshold_on_test": {
+    "threshold": 0.881,
+    "precision_target": 0.995,
+    "coverage": 0.9678571428571429,
+    "accuracy_on_accepted": 0.9955719557195571,
+    "errors_total": 47,
+    "errors_kept_among_accepted": 12,
+    "errors_flagged_as_uncertain": 35,
+    "correct_but_flagged_uncertain": 55
+  },
+  "chance_level_accuracy": 0.07142857142857142
+}

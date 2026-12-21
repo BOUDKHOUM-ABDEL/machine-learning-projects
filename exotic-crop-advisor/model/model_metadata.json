@@ -1,0 +1,216 @@
+{
+  "project": "Exotic Crop Advisor",
+  "created": "2026-12-21T13:58:27",
+  "task": "multiclass classification (14 crops)",
+  "model_name": "HistGradientBoosting",
+  "selection_mode": "automatic rule",
+  "model_class": "HistGradientBoostingClassifier",
+  "hyperparameters": {
+    "model__l2_regularization": 0.034806953267852714,
+    "model__learning_rate": 0.031123433867703554,
+    "model__max_leaf_nodes": 39,
+    "model__min_samples_leaf": 40
+  },
+  "classes": [
+    "Ashwagandha",
+    "Asparagus",
+    "Avocado",
+    "Blueberries",
+    "Broccoli",
+    "Button Mushroom",
+    "Colored Pepper",
+    "Dragon Fruit",
+    "Kiwi",
+    "Mangosteen",
+    "Rambutan",
+    "Saffron",
+    "Shiitake Mushroom",
+    "Vanilla"
+  ],
+  "features": [
+    "Nitrogen",
+    "Phosphorous",
+    "Potassium",
+    "Temperature",
+    "Humidity",
+    "Soil_pH",
+    "Rainfall",
+    "Altitude_msl",
+    "Soil_Type",
+    "Organic_Carbon",
+    "Budget_per_Acre",
+    "Sunlight_Hours"
+  ],
+  "numeric_features": [
+    "Nitrogen",
+    "Phosphorous",
+    "Potassium",
+    "Temperature",
+    "Humidity",
+    "Soil_pH",
+    "Rainfall",
+    "Altitude_msl",
+    "Organic_Carbon",
+    "Budget_per_Acre",
+    "Sunlight_Hours"
+  ],
+  "categorical_features": [
+    "Soil_Type"
+  ],
+  "soil_types": [
+    "Compost",
+    "Loamy",
+    "Organic Compost",
+    "Sandy Loam",
+    "Sandy Peat",
+    "Well-drained Loam"
+  ],
+  "training_ranges": {
+    "Nitrogen": {
+      "min": 6.733104499,
+      "max": 195.4286186,
+      "p01": 18.961976424699998,
+      "p99": 172.363620644,
+      "median": 95.691283175
+    },
+    "Phosphorous": {
+      "min": 3.372260068,
+      "max": 105.9856766,
+      "p01": 10.0309810448,
+      "p99": 94.60020412560002,
+      "median": 50.18578781
+    },
+    "Potassium": {
+      "min": 7.363808186,
+      "max": 207.7483012,
+      "p01": 19.091780589000003,
+      "p99": 189.47863346600002,
+      "median": 101.72154259999999
+    },
+    "Temperature": {
+      "min": 7.138132954,
+      "max": 38.75661957,
+      "p01": 10.834266705000001,
+      "p99": 33.7850434312,
+      "median": 22.162291125
+    },
+    "Humidity": {
+      "min": 25.75049225,
+      "max": 95.0,
+      "p01": 39.4575998917,
+      "p99": 95.0,
+      "median": 74.747255555
+    },
+    "Soil_pH": {
+      "min": 4.5,
+      "max": 8.5,
+      "p01": 4.57635720261,
+      "p99": 7.97752264267,
+      "median": 6.2483336954999995
+    },
+    "Rainfall": {
+      "min": 275.4934046,
+      "max": 3025.843875,
+      "p01": 318.106087993,
+      "p99": 2912.35092083,
+      "median": 944.7880104999999
+    },
+    "Altitude_msl": {
+      "min": 0.0,
+      "max": 3000.0,
+      "p01": 12.990000000000009,
+      "p99": 2820.01,
+      "median": 769.0
+    },
+    "Organic_Carbon": {
+      "min": 0.3,
+      "max": 5.0,
+      "p01": 0.36,
+      "p99": 4.850100000000002,
+      "median": 1.62
+    },
+    "Budget_per_Acre": {
+      "min": 30109.0,
+      "max": 499628.0,
+      "p01": 38195.49,
+      "p99": 469226.14,
+      "median": 215114.5
+    },
+    "Sunlight_Hours": {
+      "min": 0.0,
+      "max": 10.87251242,
+      "p01": 0.27,
+      "p99": 9.40430515419,
+      "median": 6.6705802475
+    }
+  },
+  "has_probabilities": true,
+  "confidence_threshold": 0.881,
+  "precision_target": 0.995,
+  "random_state": 42,
+  "n_train": 11200,
+  "n_test": 2800,
+  "library_versions": {
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "test_results": {
+    "model": "HistGradientBoosting",
+    "test_metrics": {
+      "accuracy": 0.9832142857142857,
+      "balanced_accuracy": 0.9832142857142856,
+      "f1_macro": 0.9832195781580777,
+      "roc_auc_ovr": 0.9997778846153845,
+      "top2_accuracy": 1.0,
+      "log_loss": 0.04013493910900379,
+      "pr_auc_macro": 0.997229136276596,
+      "mcc": 0.9819234815619576
+    },
+    "bootstrap_ci95": {
+      "accuracy": {
+        "estimate": 0.9832142857142857,
+        "low": 0.9782142857142857,
+        "high": 0.9878571428571429
+      },
+      "balanced_accuracy": {
+        "estimate": 0.9832142857142856,
+        "low": 0.978453836273367,
+        "high": 0.9876999389586516
+      },
+      "f1_macro": {
+        "estimate": 0.9832195781580777,
+        "low": 0.9784844210603126,
+        "high": 0.987677350081339
+      },
+      "roc_auc_ovr": {
+        "estimate": 0.9997778846153845,
+        "low": 0.9996658137186215,
+        "high": 0.9998751593516229
+      },
+      "pr_auc_macro": {
+        "estimate": 0.997229136276596,
+        "low": 0.9958337530218394,
+        "high": 0.9983871256684979
+      }
+    },
+    "bootstrap_resamples": 1000,
+    "cv_reference": {
+      "tuned_cv_f1_mean": 0.986084407832329,
+      "tuned_cv_f1_std": 0.0026579870160614648
+    },
+    "confidence_threshold_on_test": {
+      "threshold": 0.881,
+      "precision_target": 0.995,
+      "coverage": 0.9678571428571429,
+      "accuracy_on_accepted": 0.9955719557195571,
+      "errors_total": 47,
+      "errors_kept_among_accepted": 12,
+      "errors_flagged_as_uncertain": 35,
+      "correct_but_flagged_uncertain": 55
+    },
+    "chance_level_accuracy": 0.07142857142857142
+  },
+  "scientific_warning": "Educational decision-support prototype, not agronomic, financial or investment advice. It was trained on a clean, bounded dataset that looks synthetic (crop-specific value ranges, clipped values) and has not been validated on real farms, soils or climates. It only knows 14 crops, and inputs outside the training ranges are unreliable. Never choose a crop for real land from this output alone: check with a local agronomist and local trials."
+}

@@ -1,0 +1,99 @@
+{
+  "Ashwagandha": {
+    "precision": 1.0,
+    "recall": 0.995,
+    "f1-score": 0.9974937343358395,
+    "support": 200.0
+  },
+  "Asparagus": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 200.0
+  },
+  "Avocado": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 200.0
+  },
+  "Blueberries": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 200.0
+  },
+  "Broccoli": {
+    "precision": 0.995,
+    "recall": 0.995,
+    "f1-score": 0.995,
+    "support": 200.0
+  },
+  "Button Mushroom": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 200.0
+  },
+  "Colored Pepper": {
+    "precision": 0.9850746268656716,
+    "recall": 0.99,
+    "f1-score": 0.9875311720698254,
+    "support": 200.0
+  },
+  "Dragon Fruit": {
+    "precision": 0.995,
+    "recall": 0.995,
+    "f1-score": 0.995,
+    "support": 200.0
+  },
+  "Kiwi": {
+    "precision": 0.9949748743718593,
+    "recall": 0.99,
+    "f1-score": 0.9924812030075187,
+    "support": 200.0
+  },
+  "Mangosteen": {
+    "precision": 0.92,
+    "recall": 0.92,
+    "f1-score": 0.92,
+    "support": 200.0
+  },
+  "Rambutan": {
+    "precision": 0.9253731343283582,
+    "recall": 0.93,
+    "f1-score": 0.9276807980049875,
+    "support": 200.0
+  },
+  "Saffron": {
+    "precision": 0.9950248756218906,
+    "recall": 1.0,
+    "f1-score": 0.9975062344139651,
+    "support": 200.0
+  },
+  "Shiitake Mushroom": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 200.0
+  },
+  "Vanilla": {
+    "precision": 0.9547738693467337,
+    "recall": 0.95,
+    "f1-score": 0.9523809523809523,
+    "support": 200.0
+  },
+  "accuracy": 0.9832142857142857,
+  "macro avg": {
+    "precision": 0.9832300986096082,
+    "recall": 0.9832142857142856,
+    "f1-score": 0.9832195781580777,
+    "support": 2800.0
+  },
+  "weighted avg": {
+    "precision": 0.9832300986096081,
+    "recall": 0.9832142857142857,
+    "f1-score": 0.9832195781580778,
+    "support": 2800.0
+  }
+}
